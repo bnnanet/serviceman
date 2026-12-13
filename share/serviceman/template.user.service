@@ -17,6 +17,10 @@ RestartSteps=10
 RestartMaxDelaySec=5
 
 Environment="PATH=EX_PATH"
+# Optional per-service ENVs / secrets, KEY=value lines (no shell, no export).
+# User units run as the login user, so keep this file user-owned (0600).
+# The '-' prefix makes a missing file non-fatal.
+EnvironmentFile=-%h/.config/serviceman/EX_NAME.env
 WorkingDirectory=EX_WORKDIR
 ExecStart=EX_EXECSTART_ARGS
 ExecReload=/bin/kill -USR1 $MAINPID

@@ -21,6 +21,11 @@ start_pre() {
 
 start() {
     ebegin "Starting ${name}"
+    # Optional per-service ENVs / secrets (export KEY='value' lines).
+    # Keep this file root-only (0600) — it is sourced as root.
+    if test -f "/etc/serviceman/${name}.env"; then
+        . "/etc/serviceman/${name}.env"
+    fi
     supervise-daemon ${name} --start \
         --chdir 'EX_WORKDIR' \
         --env 'PATH=EX_PATH' \

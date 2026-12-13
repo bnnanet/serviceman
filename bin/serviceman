@@ -4,8 +4,8 @@ set -e
 set -u
 
 g_year='2024'
-g_version='v1.1.5'
-g_date='2026-12-13T00:17-07:00'
+g_version='v1.2.0'
+g_date='2026-12-13T00:28-07:00'
 g_license='MPL-2.0'
 
 g_scriptdir=$(dirname "${0}")
@@ -113,6 +113,9 @@ fn_add_help() { (
 	echo "    Service control requires sudo (also grantable NOPASSWD):"
 	echo "        NOPASSWD: /sbin/rc-service, /sbin/rc-update  # OpenRC (Alpine, Gentoo, Devuan)"
 	echo "        NOPASSWD: /usr/bin/systemctl                  # systemd"
+	echo "    Optional per-service ENVs / secrets:"
+	echo "        /etc/serviceman/<name>.env  (0600 root; systemd EnvironmentFile, OpenRC sourced)"
+	echo "        ~/.config/serviceman/<name>.env  (systemd --user units)"
 	echo ""
 	echo "EXAMPLES"
 	echo "    caddy:   serviceman add -- caddy run --envfile ./.env --config ./Caddyfile --adapter caddyfile"

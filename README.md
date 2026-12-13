@@ -147,6 +147,30 @@ permit nopass :wheel cmd /usr/bin/systemctl
 
 With these in place, `serviceman add` runs without a password prompt from end to end.
 
+# Env Files
+
+Each service can optionally read ENVs / secrets from a per-service file.
+A missing file is never fatal — the unit just starts without it.
+
+| Platform | Location | Format |
+| --- | --- | --- |
+| systemd (system) | `/etc/serviceman/<name>.env` | `KEY=value` lines, no shell (no `export`, no command substitution) |
+| systemd (user) | `~/.config/serviceman/<name>.env` | same |
+| OpenRC | `/etc/serviceman/<name>.env` | `export KEY='value'` lines (sourced by the init script as root) |
+
+For **secrets** on systemd: the `EnvironmentFile` is read as root *before*
+`User=` is applied, so a root-owned `0600` file works and the service user
+never needs read access:
+
+```sh
+sudo install -m 0600 -o root -g root /dev/null /etc/serviceman/<name>.env
+# then add KEY=value lines as root
+```
+
+On OpenRC the init script sources the file as root, so use the same
+root-owned `0600` convention — but note that sourcing executes arbitrary
+shell as root, so only trusted users may edit it.
+
 # Changes in v1.0
 
 -   add OpenRC (Alpine Linux) support
