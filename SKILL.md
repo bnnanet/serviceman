@@ -86,6 +86,19 @@ permit nopass :wheel cmd /usr/bin/systemctl
 and `systemctl` control running services and require sudo/doas but can also be
 NOPASSWD.
 
+## Per-Service Env Files
+
+Each service optionally reads ENVs / secrets from a per-service file; a missing
+file is never fatal:
+
+- systemd (system): `/etc/serviceman/<name>.env` — `KEY=value` lines, no shell
+- systemd (user): `~/.config/serviceman/<name>.env` — same format
+- OpenRC: `/etc/serviceman/<name>.env` — `export KEY='value'` lines (sourced as root)
+
+Secrets: keep the file root-owned `0600`. systemd reads it before applying
+`User=`, so the service user never needs read access. On OpenRC the file is
+sourced as root — only trusted users may edit it.
+
 ## Manager Detection
 
 - `--agent` — user login session; only runs while logged in (macOS default)

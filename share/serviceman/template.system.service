@@ -22,6 +22,10 @@ User=EX_USER
 Group=EX_GROUP
 
 Environment="PATH=EX_PATH"
+# Optional per-service ENVs / secrets, KEY=value lines (no shell, no export).
+# Read as root before User= is applied, so a root-owned 0600 file works.
+# The '-' prefix makes a missing file non-fatal.
+EnvironmentFile=-/etc/serviceman/EX_NAME.env
 WorkingDirectory=EX_WORKDIR
 ExecStart=EX_EXECSTART_ARGS
 ExecReload=/bin/kill -USR1 $MAINPID
