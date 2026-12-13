@@ -4,8 +4,8 @@ set -e
 set -u
 
 g_year='2024'
-g_version='v1.1.3'
-g_date='2026-08-25T05:30-06:00'
+g_version='v1.1.4'
+g_date='2026-12-13T00:09-07:00'
 g_license='MPL-2.0'
 
 g_scriptdir=$(dirname "${0}")
@@ -20,6 +20,8 @@ trap 'fn_cleanup' EXIT
 cmd_sudo=""
 if command -v sudo > /dev/null; then
 	cmd_sudo='sudo'
+elif command -v doas > /dev/null; then
+	cmd_sudo='doas'
 fi
 
 if test -f ~/.config/serviceman/config.env; then
@@ -105,6 +107,7 @@ fn_add_help() { (
 	echo '    --workdir <dirpath>  where the command runs, defaults to current directory'
 	echo ""
 	echo "SUDO (--daemon mode)"
+	echo "    Uses sudo or doas when available."
 	echo "    File placement uses 'install' — grantable NOPASSWD:"
 	echo "        NOPASSWD: /usr/bin/install"
 	echo "    Service control requires sudo (also grantable NOPASSWD):"

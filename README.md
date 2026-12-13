@@ -86,7 +86,7 @@ FLAGS
     --no-cap-net-bind (Linux only)  do not set cap net bind for privileged ports
     --dryrun  output service file without modifying disk
     --force  install even if command or directory does not exist
-    --daemon (Linux, BSD default)  sudo, install system boot service
+    --daemon (Linux, BSD default)  sudo/doas, install system boot service
     --agent (macOS default)  no sudo, install user login service
     --  stop reading flags (to prevent conflict with command)
 
@@ -111,7 +111,7 @@ EXAMPLES
 
 # Sudo / Permissions
 
-`serviceman add --daemon` uses `sudo` internally for two categories of operations:
+`serviceman add --daemon` uses `sudo` (or `doas`) internally for two categories of operations:
 
 **File placement** — uses `install`. Can be granted `NOPASSWD`:
 
@@ -120,7 +120,12 @@ EXAMPLES
 %wheel ALL=(ALL) NOPASSWD: /usr/bin/install
 ```
 
-**Service control** — always requires sudo (these modify kernel/init state):
+```doas
+# /etc/doas.conf
+permit nopass :wheel cmd /usr/bin/install
+```
+
+**Service control** — always requires sudo/doas (these modify kernel/init state):
 
 ```sudoers
 # OpenRC (Alpine, Gentoo, Devuan)
@@ -129,6 +134,15 @@ EXAMPLES
 
 # systemd (Debian, Ubuntu, Arch, Fedora, etc.)
 %wheel ALL=(ALL) NOPASSWD: /usr/bin/systemctl
+```
+
+```doas
+# OpenRC (Alpine, Gentoo, Devuan)
+permit nopass :wheel cmd /sbin/rc-service
+permit nopass :wheel cmd /sbin/rc-update
+
+# systemd (Debian, Ubuntu, Arch, Fedora, etc.)
+permit nopass :wheel cmd /usr/bin/systemctl
 ```
 
 With these in place, `serviceman add` runs without a password prompt from end to end.

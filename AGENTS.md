@@ -61,6 +61,7 @@ There are no automated tests — manual verification on the target OS is require
 5. **`list` only shows serviceman-managed services** by default (greps for
    "Generated for serviceman"). Pass `--all` to see everything.
 6. **NOPASSWD**: `install`, `rc-service`, `rc-update`, and `systemctl` can all be
-   granted NOPASSWD — see README for the sudoers snippet.
+   granted NOPASSWD — see README for the sudoers and doas.conf snippets.
+   `serviceman` prefers `sudo` and falls back to `doas`.
 7. **`list` writes to stderr** in v1.0.0 — capture with `2>&1` or redirect; stdout
    is empty. Exit codes: `0` success, non-zero on error.

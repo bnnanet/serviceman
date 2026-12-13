@@ -58,7 +58,9 @@ serviceman logs myapp
 serviceman disable myapp --daemon
 ```
 
-## sudoers for Passwordless Operation
+## sudo / doas for Passwordless Operation
+
+`serviceman` uses `sudo` when available, falling back to `doas`.
 
 ```sudoers
 # /etc/sudoers.d/serviceman
@@ -70,8 +72,19 @@ serviceman disable myapp --daemon
 %wheel ALL=(ALL) NOPASSWD: /usr/bin/systemctl
 ```
 
+```doas
+# /etc/doas.conf
+permit nopass :wheel cmd /usr/bin/install
+# OpenRC
+permit nopass :wheel cmd /sbin/rc-service
+permit nopass :wheel cmd /sbin/rc-update
+# systemd
+permit nopass :wheel cmd /usr/bin/systemctl
+```
+
 `install` handles file placement and can be NOPASSWD. `rc-service`, `rc-update`,
-and `systemctl` control running services and require sudo but can also be NOPASSWD.
+and `systemctl` control running services and require sudo/doas but can also be
+NOPASSWD.
 
 ## Manager Detection
 
